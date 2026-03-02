@@ -1,0 +1,90 @@
+:root {
+    --primary: #000;
+    --secondary: #666;
+    --bg: #ffffff;
+    --card-bg: #f8f8f8;
+    --accent: #ebff00; /* Warna kuning neon tipis untuk aksen */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--primary);
+    line-height: 1.6;
+}
+
+.container { width: 90%; max-width: 900px; margin: 0 auto; }
+
+/* Header */
+header { padding: 30px 0; background: #fff; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #eee; }
+nav { display: flex; justify-content: space-between; align-items: center; }
+.nav-links { display: flex; list-style: none; gap: 20px; }
+.nav-links a { text-decoration: none; color: var(--primary); font-size: 0.9rem; font-weight: 600; }
+
+/* Hero Section */
+.hero-flex { display: flex; align-items: center; gap: 40px; padding: 80px 0; }
+.hero-image img { width: 250px; height: 250px; border-radius: 50%; object-fit: cover; border: 5px solid var(--card-bg); }
+.badge { background: var(--accent); padding: 5px 12px; font-size: 0.7rem; font-weight: 700; border-radius: 20px; text-transform: uppercase; }
+.highlight { border-bottom: 4px solid var(--accent); }
+
+/* Common Components */
+.section { padding: 60px 0; border-bottom: 1px solid #eee; }
+.title { font-size: 1.8rem; margin-bottom: 30px; letter-spacing: -1px; }
+
+/* Visual Cards (Work & Org) */
+.visual-card { background: var(--card-bg); border-radius: 16px; overflow: hidden; margin-bottom: 30px; transition: 0.3s; }
+.card-img { width: 100%; height: 250px; object-fit: cover; }
+.card-content { padding: 25px; }
+.date { font-size: 0.8rem; color: var(--secondary); display: block; margin-bottom: 10px; }
+
+/* Project Grid */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.project-item { background: var(--card-bg); border-radius: 12px; overflow: hidden; }
+.project-item img { width: 100%; height: 200px; object-fit: cover; }
+.project-info { padding: 15px; }
+
+/* Cert Grid */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+.cert-item img { width: 100%; border-radius: 8px; border: 1px solid #eee; margin-bottom: 10px; }
+.cert-item p { font-size: 0.85rem; font-weight: 600; text-align: center; }
+
+/* Skills */
+.skill-tags { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.skill-tags span { background: #eee; padding: 5px 15px; border-radius: 5px; font-size: 0.8rem; }
+
+.card-img-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Membagi menjadi 2 kolom sama besar */
+    gap: 5px; /* Jarak tipis antar foto */
+    background: #eee;
+}
+
+/* Memastikan gambar mengisi area kolom dengan rapi */
+.card-img-group .card-img {
+    width: 100%;
+    height: 250px; /* Sesuaikan tinggi yang kamu mau */
+    object-fit: cover; /* Foto akan terpotong rapi tanpa gepeng */
+    transition: transform 0.3s ease;
+}
+
+/* Efek zoom saat kursor di atas salah satu foto */
+.card-img-group .card-img:hover {
+    transform: scale(1.05);
+    z-index: 1;
+}
+
+/* Responsif untuk HP: Jika layar kecil, foto jadi tumpuk atas-bawah */
+@media (max-width: 600px) {
+    .card-img-group {
+        grid-template-columns: 1fr; /* Menjadi 1 kolom saja di HP */
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-flex { flex-direction: column; text-align: center; }
+    .grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+}
